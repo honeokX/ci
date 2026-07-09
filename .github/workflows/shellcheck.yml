@@ -4,7 +4,7 @@ name: "Run shellcheck"
 on:
   workflow_call:
     inputs:
-      only_diff:
+      sh_checker_only_diff:
         required: false
         type: boolean
         default: false
@@ -29,4 +29,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SHFMT_OPTS: -i 4 -sr
         with:
-          sh_checker_only_diff: ${{ github.event_name == 'pull_request' || inputs.only_diff }}
+          sh_checker_only_diff: ${{ github.event_name == 'pull_request' || inputs.sh_checker_only_diff }}
