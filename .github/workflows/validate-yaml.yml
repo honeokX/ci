@@ -1,5 +1,5 @@
 ---
-name: "Validate yaml files"
+name: "Validate YAML files"
 
 on:
   push:
@@ -15,14 +15,14 @@ permissions:
 
 jobs:
   check:
-    name: "Validate yaml files"
+    name: "Validate YAML files"
     runs-on: ubuntu-latest
 
     steps:
       - name: "Checkout repository"
         uses: actions/checkout@v7
 
-      - name: "Validate yaml files"
+      - name: "Validate YAML files"
         shell: bash
         run: |
           set -euo pipefail
